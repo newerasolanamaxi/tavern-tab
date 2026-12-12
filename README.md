@@ -26,7 +26,7 @@ gnomod.toml       module path and Gno language version
 tavern.gno        realm state, crossing functions, read-only views
 settlement.gno    the pure maths: SplitEven, NetBalances, Settle
 render.gno        the gnoweb page (markdown built from chain state)
-realm_test.gno    NewTab -> AddExpense -> Render, end to end
+realm_test.gno    the realm end to end: new tab, expenses, render, close
 tavern_test.gno   the arithmetic and the money formatting
 LICENSE
 ```
@@ -93,9 +93,10 @@ gno lint ./...
 gno test -v ./...
 ```
 
-Seven tests cover the split arithmetic (including the remainder cases), the
+Eight tests cover the split arithmetic (including the remainder cases), the
 zero-sum property of balances, that settlement clears every balance, that a
-square tab produces no transfers, money formatting, and a full
+square tab produces no transfers, money formatting, that duplicate members are
+dropped, that only the owner can close a tab, and a full
 `NewTab -> AddExpense -> Render` pass through the realm.
 
 ## Deploy it yourself
